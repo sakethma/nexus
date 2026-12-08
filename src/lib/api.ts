@@ -176,6 +176,21 @@ export async function synthesizeVoiceApi(params: {
   emotion?: EmotionAnalysisResult | null;
   signal?: AbortSignal;
 }): Promise<{ audioBase64: string; mimeType: string; voiceName: string; playbackRate: number }> {
+  if (!getApiBase()) {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(params.text);
+      utterance.rate = params.settings?.speakingSpeed || 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+    // Return a minimal 1-sample silent WAV so Audio() completes cleanly
+    return {
+      audioBase64: 'UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+      mimeType: 'audio/wav',
+      voiceName: 'Android System TTS',
+      playbackRate: params.settings?.speakingSpeed || 1.0,
+    };
+  }
   return postJson('/api/voice/tts', params, params.signal);
 }
 
@@ -184,6 +199,28 @@ export async function transcribeAudioApi(
   mimeType: string,
   signal?: AbortSignal
 ): Promise<{ transcript: string }> {
+  if (!getApiBase()) {
+    const apiKey = getGeminiApiKey();
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not configured.');
+    }
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { inlineData: { data: audioBase64, mimeType } },
+            { text: 'Transcribe this audio accurately. Return only the spoken text.' },
+          ],
+        },
+      ],
+    });
+    return { transcript: (response.text || '').trim() };
+  }
+  return postJson('/api/voice/transcribe', { audioBase64, mimeType }, signal);
+}
   return postJson('/api/voice/transcribe', { audioBase64, mimeType }, signal);
 }
 
