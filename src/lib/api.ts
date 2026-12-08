@@ -116,7 +116,7 @@ export async function streamCompanionChatApi(params: {
     ];
 
     const response = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents,
       config: { systemInstruction, tools: deviceControlTools },
     });
@@ -247,7 +247,7 @@ export async function transcribeAudioApi(
     }
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: [
         {
           role: 'user',
