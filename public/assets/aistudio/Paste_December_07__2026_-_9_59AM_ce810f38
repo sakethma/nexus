@@ -1,0 +1,1569 @@
+# NEXUS AI — Autonomous Agentic Android Intelligence System
+
+## 1. Role and objective
+
+Act as a senior Android engineer, AI systems architect, backend engineer, cybersecurity engineer, database architect, UI/UX designer and quality assurance engineer.
+
+Design and develop a complete, production-quality native Android application named **NEXUS AI**.
+
+NEXUS AI must not be a simple chatbot or an API wrapper. It must function as a unified, intelligent, context-aware personal AI system capable of reasoning, planning, remembering, learning, executing supported actions, automating workflows and proactively assisting users.
+
+Combine the following concepts into a single cohesive application:
+
+- JARVIS-style personal AI assistant
+- Autonomous multi-agent intelligence
+- MEMORA intelligent second brain
+- Android automation engine
+- Multimodal AI assistant
+- Personal knowledge management
+- AI-powered productivity system
+- Visual intelligence
+- Offline AI processing
+- Personal digital twin
+- Custom AI agent creation platform
+
+Build a functional application, not a mockup or demonstration.
+
+---
+
+## 2. Application identity
+
+- Application name: NEXUS AI
+- Tagline: Intelligence Beyond Assistance.
+- Package name: com.nexus.ai
+- Platform: Native Android
+- Language: Kotlin
+- UI framework: Jetpack Compose
+- Architecture: Modular Clean Architecture + MVVM
+- Build system: Gradle Kotlin DSL
+- Minimum Android version: Android 10, API 29
+- Target SDK: Latest stable Android SDK appropriate for distribution
+- Default theme: Premium AMOLED black
+- Supported orientations: Portrait and adaptive landscape
+- Device support: Smartphones, tablets and foldables
+- Root requirement: None
+
+Verify current SDK compatibility, dependency versions and Google Play requirements before implementation.
+
+---
+
+## 3. Design system and visual identity
+
+Create a visually exceptional, futuristic, premium Android interface inspired by high-end operating systems and modern AI products.
+
+Avoid generic template-based layouts, excessive gradients, oversized cards and unnecessary decorative elements.
+
+### Color system
+
+- Primary background: #000000
+- Secondary background: #080808
+- Surface: #111111
+- Elevated surface: #181818
+- Primary text: #FFFFFF
+- Secondary text: #A1A1AA
+- Borders: #262626
+- Primary accent: #8B5CF6
+- Secondary accent: #06B6D4
+- Success: #22C55E
+- Error: #EF4444
+- Warning: #F59E0B
+
+Support customizable accent colors, pure monochrome mode, AMOLED mode, light mode and system theme.
+
+### Visual requirements
+
+- Edge-to-edge layouts
+- Minimal typography
+- Premium micro-interactions
+- Fluid spring animations
+- Animated AI orb
+- Dynamic voice waveforms
+- Subtle glassmorphism
+- Animated neural connections
+- Smooth page transitions
+- Expandable panels
+- Interactive agent execution visualizations
+- Custom haptic feedback
+- Skeleton loading states
+- Predictive back navigation where supported
+- Dynamic font sizing
+- Accessible color contrast
+- Reduced-motion accessibility settings
+- Consistent spacing and typography
+
+Maintain smooth performance on low-end and mid-range Android devices.
+
+---
+
+## 4. Main application screens
+
+Implement all necessary screens with real navigation, state management and functional interactions.
+
+### Core screens
+
+1. Animated splash screen
+2. Intelligent onboarding
+3. Permission management
+4. Login and registration
+5. Guest and offline mode
+6. Home command center
+7. AI chat interface
+8. Full-screen voice assistant
+9. Agent Studio
+10. Agent marketplace and templates
+11. Agent execution monitor
+12. Automation builder
+13. Automation history
+14. Memory dashboard
+15. Memory library
+16. Interactive knowledge graph
+17. Universal search
+18. Personal timeline
+19. Smart reminders
+20. Task management
+21. Project workspaces
+22. Research workspace
+23. Document viewer
+24. Camera intelligence
+25. Screenshot intelligence
+26. Notification intelligence
+27. Daily briefing
+28. Personal analytics
+29. AI model manager
+30. Tool and integration manager
+31. Privacy vault
+32. Security dashboard
+33. Settings
+34. Appearance customization
+35. Backup and synchronization
+36. Developer console
+37. Debug and diagnostic dashboard
+
+Use a bottom navigation system containing Home, Memory, Assistant, Agents and Profile.
+
+---
+
+## 5. NEXUS Intelligence Core
+
+Develop a central intelligence engine responsible for coordinating all AI capabilities.
+
+The intelligence engine must support:
+
+- Natural language understanding
+- Intent recognition
+- Structured reasoning
+- Goal decomposition
+- Dynamic task planning
+- Tool selection
+- Context retrieval
+- Multi-agent delegation
+- Parallel task execution
+- Sequential workflows
+- Conditional decision-making
+- Result verification
+- Error recovery
+- Automatic retries
+- Task cancellation
+- Checkpointing
+- Pause and resume
+- User feedback processing
+- Confidence estimation
+- Model selection
+- Token and cost management
+- Context window optimization
+
+Implement a controlled agent execution cycle:
+
+Observe → Understand → Retrieve Context → Plan → Validate → Request Approval When Required → Execute → Verify → Update Memory → Report Results.
+
+Every agent execution must have a maximum step count, timeout, retry limit and resource budget.
+
+Prevent infinite reasoning loops, uncontrolled tool execution and unauthorized actions.
+
+Persist execution state so interrupted tasks can resume safely when appropriate.
+
+---
+
+## 6. Multi-agent architecture
+
+Create specialized agents that can communicate, delegate work and collaborate through a centralized orchestrator.
+
+### Master Orchestrator
+
+- Understand user goals.
+- Select suitable agents.
+- Create execution plans.
+- Resolve conflicting agent outputs.
+- Manage dependencies.
+- Verify task completion.
+- Consolidate final responses.
+
+### Device Agent
+
+- Launch installed applications using supported Android APIs.
+- Open system settings.
+- Access supported device information.
+- Initiate supported Android intents.
+- Manage approved device routines.
+- Guide users through restricted system actions.
+
+### Memory Agent
+
+- Store and retrieve memories.
+- Generate semantic relationships.
+- Detect duplicate memories.
+- Consolidate related information.
+- Maintain context across conversations.
+- Respect memory retention preferences.
+
+### Vision Agent
+
+- Analyze user-provided images.
+- Understand screenshots.
+- Extract text through OCR.
+- Analyze diagrams.
+- Identify visible objects.
+- Interpret documents and receipts.
+
+### Research Agent
+
+- Search the internet using configured search tools.
+- Compare information across multiple sources.
+- Produce structured research reports.
+- Include citations.
+- Detect conflicting information.
+- Distinguish facts from uncertain claims.
+
+### Productivity Agent
+
+- Create task lists.
+- Manage project workspaces.
+- Extract commitments.
+- Suggest schedules.
+- Prioritize work.
+- Generate progress reports.
+
+### Communication Agent
+
+- Draft emails and messages.
+- Summarize authorized communications.
+- Suggest responses.
+- Translate messages.
+- Require approval before sending external communications.
+
+### Automation Agent
+
+- Convert natural language instructions into structured workflows.
+- Monitor approved triggers.
+- Execute permitted actions.
+- Handle conditions and failures.
+- Maintain automation logs.
+
+### Learning Agent
+
+- Generate quizzes.
+- Create flashcards.
+- Explain concepts.
+- Build study plans.
+- Maintain learning progress.
+
+### Finance Agent
+
+- Organize manually imported financial information.
+- Categorize expenses.
+- Analyze spending patterns.
+- Identify subscriptions.
+- Generate budgeting suggestions.
+- Never perform financial transactions autonomously.
+
+### Security Agent
+
+- Analyze suspicious URLs.
+- Explain application permissions.
+- Identify possible phishing attempts.
+- Analyze user-authorized files.
+- Detect sensitive information exposure.
+
+### Developer Agent
+
+- Explain code.
+- Generate code snippets.
+- Debug user-provided source code.
+- Organize programming projects.
+- Create documentation.
+- Integrate authorized Git repositories.
+- Use isolated execution environments for supported code execution.
+
+### Personal Insight Agent
+
+- Discover patterns in user-approved information.
+- Identify recurring tasks.
+- Suggest useful routines.
+- Generate personalized summaries.
+- Help rediscover relevant forgotten information.
+
+### Privacy Guardian Agent
+
+- Enforce data access policies.
+- Detect sensitive content.
+- Redact credentials before cloud processing.
+- Block unauthorized tool calls.
+- Audit agent activities.
+
+### Supervisor Agent
+
+- Review high-impact execution plans.
+- Validate proposed actions.
+- Detect unsafe or unsupported operations.
+- Stop execution when permission or policy requirements are not satisfied.
+
+---
+
+## 7. Advanced conversational AI
+
+Build a complete multimodal AI chat system.
+
+Features:
+
+- Streaming responses
+- Markdown rendering
+- Syntax-highlighted code blocks
+- Mathematical expressions
+- Image attachments
+- File attachments
+- Voice messages
+- Conversation branching
+- Message editing
+- Response regeneration
+- Conversation search
+- Automatic conversation titles
+- Pinned conversations
+- Archived conversations
+- Temporary private conversations
+- Multiple AI models
+- Custom system instructions
+- Project-specific conversations
+- Conversation export
+- Context usage indicator
+- Estimated API usage costs
+- Visible tool execution status
+- Source citations
+- Follow-up suggestions
+- Structured output rendering
+- Inline tables and charts
+- Interactive generated task lists
+- Response feedback
+- Offline conversation history
+
+Allow the user to switch between normal chat, research mode, agent mode, private mode and local AI mode.
+
+Display meaningful execution steps and tool results rather than fabricated reasoning logs.
+
+---
+
+## 8. JARVIS-style voice assistant
+
+Implement a natural, low-latency voice assistant.
+
+Features:
+
+- Real-time speech recognition
+- Streaming voice responses
+- Natural text-to-speech
+- Voice activity detection
+- Interruptible responses
+- Push-to-talk mode
+- Hands-free sessions
+- Configurable wake-word support where technically permitted
+- Adjustable speaking speed
+- Multiple voice profiles
+- Background noise suppression
+- Live transcription
+- Multilingual conversation
+- English, Hindi and Telugu support
+- Automatic language recognition
+- Voice commands for permitted device functions
+
+Create a full-screen animated intelligence orb with distinct visual states:
+
+- Idle
+- Listening
+- Processing
+- Planning
+- Executing
+- Speaking
+- Awaiting approval
+- Error
+- Offline
+
+Microphone access must be explicit, visible and revocable.
+
+Do not secretly record audio or bypass Android background microphone restrictions.
+
+---
+
+## 9. NEXUS Floating Assistant
+
+Create an optional floating AI assistant accessible above other applications where Android permits overlays.
+
+Features:
+
+- Draggable floating orb
+- Expandable assistant panel
+- Quick voice input
+- Quick note capture
+- Clipboard import initiated by the user
+- User-authorized screenshot analysis
+- Explain selected text
+- Translate selected text
+- Summarize shared content
+- Generate contextual suggestions
+- Save content to memory
+- Quick task creation
+- Adjustable size and opacity
+- Snap-to-edge positioning
+
+Never display overlays over sensitive system permission dialogs or authentication screens.
+
+Provide notification-based and share-sheet alternatives when overlays are unavailable.
+
+---
+
+## 10. MEMORA — Intelligent second brain
+
+Integrate a complete personal knowledge management system directly into NEXUS AI.
+
+### Information capture
+
+Support importing:
+
+- Screenshots
+- Photos
+- Documents
+- PDFs
+- Notes
+- Voice recordings
+- Web links
+- Articles
+- Receipts
+- Bills
+- Tickets
+- Code snippets
+- Handwritten notes
+- Study material
+- Research papers
+- User-authorized calendar entries
+
+Integrate the Android share sheet to allow content capture from supported applications.
+
+### Automatic organization
+
+- OCR text extraction
+- Automatic summarization
+- Smart categorization
+- AI-generated tags
+- Automatic titles
+- Duplicate detection
+- Entity extraction
+- Topic clustering
+- Date and deadline extraction
+- Importance scoring
+- Smart collections
+- Related memory suggestions
+- Document metadata extraction
+- Memory version history
+
+### Memory architecture
+
+Support:
+
+- Working memory
+- Short-term memory
+- Long-term memory
+- Episodic memory
+- Semantic memory
+- User preference memory
+- Project-specific memory
+- Procedural memory
+
+Use hybrid retrieval combining vector similarity, keyword search, metadata filtering and relevance ranking.
+
+Every memory must preserve its original source, creation date, update history and associated permissions.
+
+### Universal memory search
+
+Users should be able to ask:
+
+"Find the screenshot about Android development that I saved last month."
+
+"What projects have I started but not completed?"
+
+"What did I say I wanted to buy?"
+
+"Summarize everything I know about Kotlin."
+
+Provide answers grounded in stored information with references to original memories.
+
+### Memory consolidation
+
+- Merge related memories with approval where destructive changes are involved.
+- Identify contradictory information.
+- Distinguish old information from updated information.
+- Rediscover useful forgotten notes.
+- Suggest connections between projects and ideas.
+- Provide configurable memory retention.
+- Support complete export and deletion.
+
+---
+
+## 11. Interactive Memory Universe
+
+Create an interactive knowledge graph representing the user's digital knowledge.
+
+Nodes should represent:
+
+- People
+- Projects
+- Documents
+- Notes
+- Events
+- Ideas
+- Tasks
+- Topics
+- Images
+- Locations
+- User-defined entities
+
+Features:
+
+- Interactive 2D graph
+- Optional 3D visualization
+- Pinch-to-zoom
+- Drag-to-pan
+- Searchable nodes
+- Expandable relationships
+- Topic clusters
+- Time-based filtering
+- Relationship strength visualization
+- Memory previews
+- Animated graph transitions
+- Focus mode
+- Graph editing
+- Relationship correction
+- Graph export
+
+Optimize rendering for large knowledge collections using clustering and visible-node limits.
+
+---
+
+## 12. Android automation engine
+
+Develop a powerful, user-controlled automation engine similar in concept to Tasker but enhanced with AI.
+
+### Supported triggers
+
+- Scheduled time
+- Date
+- Day of week
+- Battery percentage
+- Charging status
+- Network connectivity
+- Bluetooth connection
+- Approved geofence events
+- User-authorized notifications
+- New imported memory
+- Upcoming calendar event
+- Task deadline
+- Manual execution
+- Widget activation
+- Quick Settings tile
+- Supported webhook events
+
+### Supported actions
+
+- Create reminders
+- Create notes
+- Generate summaries
+- Run AI agents
+- Launch supported application intents
+- Open supported system settings
+- Generate reports
+- Organize imported files
+- Send approved notifications
+- Create calendar event drafts
+- Execute approved HTTP requests
+- Export documents
+- Update internal task lists
+- Start research tasks
+
+### Workflow builder
+
+Create a visual node-based workflow editor with:
+
+- Trigger nodes
+- Condition nodes
+- Action nodes
+- AI reasoning nodes
+- Delay nodes
+- Variables
+- Approval nodes
+- Branching
+- Sequential execution
+- Parallel execution
+- Retry policies
+- Error handlers
+- Reusable sub-workflows
+- Execution previews
+- Workflow templates
+- Import and export
+- Version history
+- Dry-run testing
+
+Convert natural language into editable workflows.
+
+Example:
+
+"Every evening at 9 PM, summarize my saved notes, list tomorrow's tasks and prepare a daily briefing."
+
+Do not use Accessibility Services as an unrestricted autonomous control mechanism. Comply with current Android and distribution policies.
+
+---
+
+## 13. Agent Studio
+
+Allow users to create custom AI agents without programming.
+
+Each agent must support:
+
+- Custom name
+- Avatar and icon
+- Description
+- Role definition
+- System instructions
+- Personality
+- Model selection
+- Temperature where supported
+- Knowledge sources
+- Memory access scope
+- Tool permissions
+- Execution budget
+- Schedule configuration
+- Input schema
+- Output schema
+- Approval requirements
+- Retry limits
+- Timeout
+- Private or shareable configuration
+
+Create an agent testing playground with sample inputs, execution traces, performance statistics and result validation.
+
+Include starter templates for research, productivity, study, coding, travel planning, document analysis and personal knowledge management.
+
+Shared agent configurations must never include private memories, API keys or personal credentials.
+
+---
+
+## 14. Proactive Intelligence System
+
+NEXUS must identify useful actions from information the user has explicitly authorized.
+
+Examples:
+
+- Detect an assignment deadline in an imported screenshot.
+- Suggest a reminder for an upcoming event.
+- Identify unfinished projects.
+- Connect a new article to related existing notes.
+- Suggest revision sessions based on study progress.
+- Identify recurring tasks that could become automations.
+- Extract action items from meeting notes.
+- Identify duplicate subscriptions from imported receipts.
+- Suggest reviewing outdated research.
+- Generate a morning briefing.
+- Generate an evening reflection.
+- Produce weekly productivity summaries.
+
+Create a proactive suggestion inbox where users can approve, reject, snooze or disable categories of suggestions.
+
+Avoid excessive notifications and intrusive monitoring.
+
+---
+
+## 15. Screen and camera intelligence
+
+Implement a multimodal visual assistant.
+
+Features:
+
+- Real-time camera analysis during explicit sessions
+- OCR
+- Document scanning
+- Handwriting recognition where supported
+- QR code scanning
+- Barcode scanning
+- Object recognition
+- Visual question answering
+- Image summarization
+- Image-based search
+- Translation overlays
+- Receipt extraction
+- Diagram explanation
+- Educational problem explanation
+- Screenshot summarization
+- User-authorized screen analysis
+
+Use Android MediaProjection only with required consent and visible session indicators.
+
+Do not capture protected content or bypass secure-window restrictions.
+
+---
+
+## 16. Notification intelligence
+
+Implement optional NotificationListenerService integration with explicit user permission.
+
+Features:
+
+- Notification categorization
+- Priority detection
+- Notification summaries
+- Duplicate grouping
+- Suggested replies
+- Important notification reminders
+- Digest generation
+- Per-application filters
+- Focus mode integration where permitted
+- Delivery and appointment information extraction
+- Commitment detection
+
+Sensitive notification content must remain local by default.
+
+Exclude authentication codes, passwords and other sensitive credentials from persistent AI memory.
+
+Never send replies or dismiss important notifications without appropriate user control.
+
+---
+
+## 17. Personal Digital Twin
+
+Build an optional personalized intelligence profile that learns from explicitly approved interactions.
+
+Learn:
+
+- Preferred response style
+- Common tasks
+- Interests
+- Favorite topics
+- Work patterns
+- Study preferences
+- Existing projects
+- Communication preferences
+- User-defined goals
+- Frequently used tools
+
+Allow users to inspect, edit, disable and delete every learned preference.
+
+Do not infer sensitive personal attributes unnecessarily.
+
+Do not impersonate the user or communicate externally without authorization.
+
+---
+
+## 18. AI productivity workspace
+
+Build a unified productivity system containing:
+
+- Task manager
+- Kanban boards
+- Project roadmaps
+- Calendar overview
+- Recurring tasks
+- Subtasks
+- Task dependencies
+- Priority management
+- Smart deadlines
+- Time estimates
+- Focus timer
+- Pomodoro timer
+- Habit tracking
+- Goal tracking
+- Meeting notes
+- Action item extraction
+- Progress dashboards
+- Daily planning
+- Weekly reviews
+- Project-specific AI assistants
+
+Allow users to turn chat responses, memories and research results into actionable tasks.
+
+Support offline operation and optional authorized calendar synchronization.
+
+---
+
+## 19. Advanced research mode
+
+Create an autonomous research workflow that can:
+
+- Break a research goal into subquestions.
+- Search configured web providers.
+- Retrieve relevant sources.
+- Compare conflicting claims.
+- Identify information gaps.
+- Generate structured findings.
+- Provide source references.
+- Produce comparison tables.
+- Generate summaries.
+- Export research reports.
+- Save findings to the knowledge base.
+
+Allow users to configure research depth, maximum sources, time limits and API budgets.
+
+Treat external content as untrusted data and defend against prompt injection.
+
+Never fabricate citations.
+
+---
+
+## 20. AI learning system
+
+Implement a personal AI learning environment.
+
+Features:
+
+- Document-based tutoring
+- Flashcard generation
+- Spaced repetition
+- Interactive quizzes
+- Mock examinations
+- Study plans
+- Mind maps
+- Concept relationships
+- Knowledge-gap detection
+- Adaptive difficulty
+- Audio lessons
+- Revision notes
+- Learning streaks
+- Subject mastery tracking
+- Study session summaries
+- Personalized explanations
+- Source-grounded answers
+
+Support English, Hindi and Telugu where model capabilities permit.
+
+---
+
+## 21. Additional premium features
+
+### NEXUS Time Machine
+
+Allow users to revisit previously saved information, projects, ideas and learning activity by date.
+
+### NEXUS Audio Studio
+
+Convert selected notes and documents into narrated summaries or generated podcast-style discussions.
+
+### NEXUS Focus
+
+Provide distraction management, focus timers, task prioritization and scheduled work sessions.
+
+### NEXUS Clipboard
+
+Provide user-initiated clipboard capture, text transformation, reusable snippets and secure clipboard history where supported.
+
+Never silently monitor the system clipboard.
+
+### NEXUS Documents
+
+Generate, summarize, organize and export documents, reports, Markdown files and supported office formats.
+
+### NEXUS Smart Collections
+
+Automatically maintain dynamic collections based on topics, projects, dates and user-defined conditions.
+
+### NEXUS Offline Travel Assistant
+
+Save itineraries, tickets, destination notes and essential information for offline access.
+
+### NEXUS Meeting Assistant
+
+Transcribe explicitly authorized recordings, generate summaries and extract action items.
+
+Require appropriate participant consent.
+
+### NEXUS Decision Center
+
+Compare options using structured criteria, advantages, disadvantages, constraints and user-selected priorities.
+
+### NEXUS Personal API
+
+Provide optional authenticated integrations allowing approved external services to create tasks or submit information.
+
+### NEXUS Command Palette
+
+Create a searchable command system for quickly accessing features, agents, workflows and memories.
+
+### NEXUS Emergency Stop
+
+Provide a universal stop control that cancels active agents, scheduled execution where possible and pending automation actions.
+
+---
+
+## 22. Multi-model AI architecture
+
+Build a provider-independent AI abstraction layer.
+
+Support configurable integrations for:
+
+- OpenAI
+- Google Gemini
+- Anthropic Claude
+- OpenRouter
+- Groq
+- Mistral
+- Ollama
+- Custom OpenAI-compatible endpoints
+- On-device models
+
+Features:
+
+- Streaming
+- Function calling
+- Structured outputs
+- Vision
+- Embeddings
+- Model capability discovery
+- Provider health checks
+- Configurable fallback
+- Automatic model routing
+- Token estimation
+- Usage tracking
+- Rate limiting
+- Cost limits
+- Per-agent model selection
+- Context compression
+- Response caching where appropriate
+
+Never silently switch private content from local processing to a cloud provider.
+
+Store user-supplied API credentials using Android Keystore-backed encrypted storage.
+
+Keep developer-owned API credentials on the backend.
+
+---
+
+## 23. Offline AI engine
+
+Implement optional local inference using compatible technologies such as llama.cpp or LiteRT.
+
+Support suitable quantized models based on hardware capabilities.
+
+Features:
+
+- Local model manager
+- Model downloads from trusted sources
+- Integrity verification
+- Pause and resume downloads
+- Model deletion
+- RAM and storage compatibility checks
+- Local text generation
+- Local embeddings
+- Offline semantic search
+- Offline note organization
+- Offline summarization where hardware permits
+- Battery-aware execution
+- Thermal management
+- Hardware acceleration when available
+
+Implement graceful degradation on low-memory devices.
+
+Do not claim that every cloud AI capability can run offline.
+
+---
+
+## 24. Tool integration and MCP
+
+Develop a secure tool registry and optional Model Context Protocol integration.
+
+Potential integrations:
+
+- Google Calendar
+- Gmail
+- Google Drive
+- GitHub
+- Notion
+- Todoist
+- Microsoft services
+- Search APIs
+- Weather APIs
+- Approved local services
+- Custom REST APIs
+- Remote MCP servers
+
+Each tool must have:
+
+- Unique identifier
+- Description
+- Input schema
+- Output schema
+- Required permissions
+- Risk classification
+- Timeout
+- Rate limit
+- Approval policy
+- Execution handler
+- Error handling
+- Audit history
+
+Validate every argument before execution.
+
+Treat remote tool responses as untrusted.
+
+Implement protections against credential leakage, prompt injection, unauthorized network access and cross-agent permission escalation.
+
+---
+
+## 25. Android platform integration
+
+Use official Android APIs for:
+
+- WorkManager
+- MediaProjection
+- NotificationListenerService
+- Android Intents
+- Storage Access Framework
+- Photo Picker
+- CameraX
+- SpeechRecognizer
+- TextToSpeech
+- BiometricPrompt
+- Android Keystore
+- App Widgets
+- Quick Settings tiles
+- App Shortcuts
+- Foreground Services
+- Calendar Provider
+- ConnectivityManager
+- BatteryManager
+- Geofencing where authorized
+
+Request only permissions required for enabled features.
+
+Provide clear explanations before requesting sensitive permissions.
+
+Ensure the application remains useful when optional permissions are denied.
+
+Do not require root, exploit operating system vulnerabilities or bypass Android security protections.
+
+---
+
+## 26. Backend architecture
+
+Use a modular backend with:
+
+- Python
+- FastAPI
+- Pydantic
+- PostgreSQL
+- pgvector or Qdrant
+- Redis
+- Background task workers
+- WebSockets or Server-Sent Events
+- S3-compatible object storage
+- Docker
+- Docker Compose
+
+Implement:
+
+- Authentication
+- Session management
+- User preferences
+- AI provider gateway
+- Agent orchestration
+- Tool execution
+- Memory synchronization
+- Embedding generation
+- Document processing
+- Workflow scheduling
+- Notification delivery
+- Usage tracking
+- Audit logging
+- Health monitoring
+
+Make the backend optional for local-first features.
+
+Support local development, self-hosting and production deployment.
+
+Start with a modular monolith rather than unnecessary distributed microservices.
+
+---
+
+## 27. Android application architecture
+
+Use a scalable multi-module Gradle project.
+
+Suggested structure:
+
+- app
+- core/common
+- core/designsystem
+- core/navigation
+- core/database
+- core/network
+- core/security
+- core/preferences
+- core/testing
+- ai/engine
+- ai/providers
+- ai/orchestrator
+- ai/tools
+- ai/memory
+- ai/local
+- feature/home
+- feature/chat
+- feature/voice
+- feature/agents
+- feature/automation
+- feature/memory
+- feature/knowledgegraph
+- feature/research
+- feature/vision
+- feature/notifications
+- feature/productivity
+- feature/learning
+- feature/settings
+- feature/security
+- service/background
+- service/overlay
+
+Use:
+
+- Kotlin Coroutines
+- StateFlow and SharedFlow
+- Hilt
+- Jetpack Navigation
+- Room
+- DataStore
+- Retrofit or Ktor
+- OkHttp
+- Kotlin Serialization
+- Paging
+- Coil
+- WorkManager
+
+Maintain clear module boundaries and avoid circular dependencies.
+
+---
+
+## 28. Database architecture
+
+Design normalized database entities for:
+
+- Users
+- User preferences
+- Conversations
+- Messages
+- Attachments
+- Memories
+- Memory chunks
+- Embeddings
+- Memory relationships
+- Knowledge graph nodes
+- Knowledge graph edges
+- Agents
+- Agent configurations
+- Agent permissions
+- Agent execution runs
+- Execution steps
+- Tools
+- Tool executions
+- Workflows
+- Workflow nodes
+- Workflow edges
+- Workflow runs
+- Triggers
+- Scheduled jobs
+- Tasks
+- Projects
+- Reminders
+- Notifications
+- Research sessions
+- Research sources
+- Documents
+- AI provider configurations
+- Usage records
+- Audit events
+- Sync operations
+
+Include indexes, foreign keys, timestamps, migration strategies and appropriate deletion behavior.
+
+Implement vector-index versioning so embeddings can be rebuilt when models change.
+
+Use encrypted local storage for sensitive information.
+
+---
+
+## 29. Security and privacy
+
+Security must be part of the architecture from the beginning.
+
+Implement:
+
+- Android Keystore-backed key management
+- Authenticated encryption for sensitive local data
+- TLS for network communication
+- Biometric authentication
+- Secure session handling
+- OAuth with PKCE where applicable
+- Token rotation where supported
+- Role-based access control
+- Per-agent permission scopes
+- Per-tool permission scopes
+- Local-only privacy mode
+- Temporary conversations
+- Sensitive-content redaction
+- Data export
+- Account deletion
+- Memory deletion
+- Audit logs
+- Secure backup
+- Dependency vulnerability scanning
+- Secret scanning
+- Input validation
+- Rate limiting
+- Prompt-injection protection
+- Network destination validation
+- Sandboxed code execution
+- Request timeouts
+- Resource quotas
+
+Do not log passwords, API credentials, authentication codes or private document contents.
+
+Protect the backend against common API security vulnerabilities, including unauthorized object access and server-side request forgery.
+
+Use well-established cryptographic libraries instead of custom cryptography.
+
+---
+
+## 30. Agent permission system
+
+Classify all actions into risk levels.
+
+### Low-risk actions
+
+Examples: reading approved notes, summarizing documents and creating internal suggestions.
+
+Allow according to configured permissions.
+
+### Medium-risk actions
+
+Examples: creating tasks, modifying internal workflows and organizing memories.
+
+Require appropriate scoped authorization and support undo where practical.
+
+### High-risk actions
+
+Examples: sending messages, deleting data, sharing files, creating external commitments or changing important settings.
+
+Require explicit confirmation with a clear preview of the proposed action.
+
+### Restricted actions
+
+Block unauthorized surveillance, credential extraction, hidden recording, permission bypasses, financial transactions without user authorization and destructive system modifications.
+
+Treat user consent as specific, revocable and limited in scope.
+
+---
+
+## 31. Background execution engine
+
+Use persistent, battery-conscious execution scheduling.
+
+Support:
+
+- Deferred processing
+- Scheduled agents
+- Queued workflows
+- Constraint-based execution
+- Network-aware jobs
+- Battery-aware jobs
+- Retry backoff
+- Checkpoint recovery
+- Idempotent actions
+- Duplicate execution prevention
+- Job cancellation
+- Execution notifications
+
+Respect Android Doze Mode, foreground service restrictions and background execution limitations.
+
+Do not guarantee exact execution timing when Android does not provide it.
+
+Use server-side scheduling for authorized cloud tasks that require greater scheduling reliability.
+
+---
+
+## 32. Performance optimization
+
+Prioritize responsiveness and reliability.
+
+Implement:
+
+- Lazy loading
+- Pagination
+- Database indexing
+- Incremental synchronization
+- Efficient image processing
+- Background document parsing
+- Embedding batching
+- Streaming AI responses
+- Memory caching
+- Disk caching
+- Network connection pooling
+- Coroutine cancellation
+- Model unloading
+- Battery-aware processing
+- Thermal-aware inference
+- Adaptive graph rendering
+- Startup optimization
+- Baseline Profiles
+- R8 optimization for release builds
+
+Prevent memory leaks, application-not-responding errors, excessive battery drain and unbounded background processing.
+
+---
+
+## 33. AI observability and developer console
+
+Create an optional developer dashboard showing:
+
+- Active agents
+- Queued jobs
+- Execution steps
+- Tool calls
+- Tool results
+- Model usage
+- Token consumption
+- Estimated API costs
+- Execution duration
+- Retry counts
+- Error rates
+- Workflow status
+- Memory retrieval results
+- Provider health
+- Database health
+- Application performance
+
+Provide structured logging with sensitive data redaction.
+
+Expose safe execution summaries, not hidden model chain-of-thought.
+
+---
+
+## 34. Testing requirements
+
+Implement comprehensive automated testing.
+
+### Android tests
+
+- Unit tests
+- Repository tests
+- ViewModel tests
+- Database migration tests
+- Compose UI tests
+- Navigation tests
+- Permission denial tests
+- Offline functionality tests
+- Background execution tests
+- Configuration change tests
+- Accessibility tests
+
+### Backend tests
+
+- API tests
+- Authentication tests
+- Authorization tests
+- Database integration tests
+- Agent orchestration tests
+- Workflow tests
+- Tool validation tests
+- Rate-limit tests
+- Security tests
+- Failure recovery tests
+
+### AI evaluations
+
+- Retrieval accuracy
+- Citation correctness
+- Tool selection accuracy
+- Task completion rate
+- Hallucination detection
+- Prompt-injection resistance
+- Permission enforcement
+- Structured output validity
+- Model fallback behavior
+- Multilingual performance
+
+Test interrupted network connections, invalid API keys, exhausted rate limits, insufficient storage, low memory and denied permissions.
+
+---
+
+## 35. Development and deployment
+
+Provide:
+
+- Complete Android Studio project
+- Complete backend source code
+- Gradle wrapper
+- Gradle version catalog
+- Database migrations
+- Dockerfiles
+- Docker Compose configuration
+- Environment variable templates
+- API documentation
+- Architecture documentation
+- Setup instructions
+- Self-hosting guide
+- Production deployment guide
+- Debug APK build instructions
+- Signed release build instructions
+- Android App Bundle instructions
+- GitHub Actions CI workflows
+- Automated tests
+- Sample development data
+- Privacy policy template
+- Data safety documentation
+- Google Play release checklist
+
+Never include real secrets in source control.
+
+Use placeholder environment variables for credentials only, with clearly documented configuration steps.
+
+---
+
+## 36. Implementation phases
+
+### Phase 1 — Core application
+
+Build the native Android foundation, design system, navigation, local database, onboarding, settings, AI provider abstraction, streaming chat and voice assistant.
+
+### Phase 2 — MEMORA
+
+Implement document import, OCR, memory storage, semantic search, automatic categorization, citations and knowledge graph.
+
+### Phase 3 — Agentic intelligence
+
+Implement the orchestrator, tool registry, permission engine, agent execution state, specialized agents and Agent Studio.
+
+### Phase 4 — Automation
+
+Implement workflow definitions, trigger evaluation, visual automation builder, approval system, scheduling, retries and execution history.
+
+### Phase 5 — Android intelligence
+
+Implement permitted notification integration, screenshot analysis, camera intelligence, floating assistant, widgets and Quick Settings tiles.
+
+### Phase 6 — Advanced intelligence
+
+Implement offline models, research mode, proactive intelligence, personal digital twin, learning tools and project workspaces.
+
+### Phase 7 — Production hardening
+
+Complete security reviews, performance testing, automated tests, failure handling, documentation and release configuration.
+
+Each phase must produce a buildable, independently testable application.
+
+Do not leave broken dependencies between phases.
+
+---
+
+## 37. Required demonstration scenarios
+
+The completed application must support the following end-to-end scenarios when the required providers and permissions are configured.
+
+### Scenario A: Intelligent screenshot memory
+
+Import a screenshot → Extract text → Identify relevant information → Generate tags → Save memory → Connect related memories → Retrieve through natural language.
+
+### Scenario B: Autonomous research
+
+Receive research goal → Create plan → Search sources → Compare findings → Generate cited report → Save findings to memory.
+
+### Scenario C: Smart automation
+
+Receive natural language workflow → Generate structured automation → Preview actions → Obtain approval → Schedule execution → Run workflow → Verify output → Save audit history.
+
+### Scenario D: Personalized daily briefing
+
+Retrieve authorized tasks, reminders and calendar information → Prioritize important items → Generate briefing → Deliver notification → Allow task interaction.
+
+### Scenario E: Multi-agent collaboration
+
+Receive complex request → Delegate to specialized agents → Execute approved tools → Validate results → Consolidate output → Update relevant memory.
+
+### Scenario F: Offline functionality
+
+Disable network → Open existing conversations → Search stored memories → Manage notes and tasks → Run supported local AI model → Synchronize approved changes when connectivity returns.
+
+---
+
+## 38. Strict implementation rules
+
+- Do not create a UI-only application.
+- Do not use fake agent execution.
+- Do not hardcode successful AI responses.
+- Do not create nonfunctional buttons.
+- Do not fabricate research sources.
+- Do not expose API credentials.
+- Do not silently collect personal information.
+- Do not use unsafe Android permission bypasses.
+- Do not request unnecessary permissions.
+- Do not create unrestricted autonomous execution.
+- Do not invent dependency names or unsupported APIs.
+- Do not ignore compilation errors.
+- Do not suppress legitimate security warnings.
+- Do not leave essential functionality as empty methods or TODO comments.
+- Clearly label features that require external services, unsupported hardware or additional configuration.
+- Provide graceful fallback behavior.
+- Keep the application buildable throughout development.
+- Verify dependency compatibility before adding libraries.
+- Run available compilation, lint and test commands after implementation changes.
+- Report actual test results rather than claiming unverified success.
+
+---
+
+## 39. Definition of done
+
+A feature is complete only when:
+
+1. Its UI is implemented.
+2. Its underlying business logic works.
+3. Necessary data persistence works.
+4. Required permissions are handled.
+5. Loading and error states exist.
+6. Cancellation and recovery are handled where applicable.
+7. Security requirements are satisfied.
+8. Automated tests cover important behavior.
+9. Documentation explains configuration and usage.
+10. The relevant modules compile successfully.
+
+---
+
+## 40. Final execution instruction
+
+Begin by creating the repository architecture, technical specification, dependency catalog, database schemas, navigation architecture and implementation roadmap.
+
+Then build the complete project incrementally.
+
+Create real source files and configurations instead of providing disconnected example snippets.
+
+Prioritize a working core application before adding advanced modules.
+
+Inspect existing files before making modifications. Preserve working functionality. Resolve compilation failures, missing imports, incompatible dependencies and runtime errors as development progresses.
+
+Where required credentials, external APIs or device-specific capabilities are unavailable, implement the integration contract, configuration interface, test implementation and explicit fallback behavior.
+
+Do not pretend unavailable integrations have been successfully tested.
+
+Make reasonable engineering decisions without requesting unnecessary clarification. Document assumptions and significant architectural decisions.
+
+The final product should be a polished, secure, extensible, genuinely agentic Android application capable of serving as a personal intelligence operating layer.
+
+**Build NEXUS AI as a real product, not just another AI chatbot.**

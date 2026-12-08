@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="cream"] {
+  --bg-canvas: #fbf7f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4ece0;
+  --bg-subtle: #eee3d2;
+  --text-primary: #2b211b;
+  --text-secondary: #675549;
+  --text-muted: #8a7568;
+  --border-hairline: #e6d9c7;
+  --accent-primary: #c26d4a;
+  --accent-primary-hover: #a85a3a;
+  --accent-soft: #f7e4d8;
+  --accent-text: #ffffff;
+  --accent-secondary: #8c6d53;
+  --orb-core: #e39574;
+  --orb-mid: #f3c4a8;
+  --orb-glow: rgba(194, 109, 74, 0.24);
+  --status-ok: #1f7a4d;
+  --status-warn: #b4690e;
+  --status-danger: #c0392b;
+}
+
+[data-theme="lavender"] {
+  --bg-canvas: #f7f5fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efeaf7;
+  --bg-subtle: #e5ddf2;
+  --text-primary: #241d33;
+  --text-secondary: #5a4f73;
+  --text-muted: #7a6f94;
+  --border-hairline: #dfd6ec;
+  --accent-primary: #7253b5;
+  --accent-primary-hover: #5e429c;
+  --accent-soft: #ebe3fa;
+  --accent-text: #ffffff;
+  --accent-secondary: #9c7cd9;
+  --orb-core: #9b80d4;
+  --orb-mid: #cbb8f0;
+  --orb-glow: rgba(114, 83, 181, 0.24);
+  --status-ok: #1f7a4d;
+  --status-warn: #b4690e;
+  --status-danger: #c0392b;
+}
+
+[data-theme="peach"] {
+  --bg-canvas: #fff6f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fceadf;
+  --bg-subtle: #f7dbcb;
+  --text-primary: #332018;
+  --text-secondary: #6e4f42;
+  --text-muted: #916e60;
+  --border-hairline: #f0d5c5;
+  --accent-primary: #d1653e;
+  --accent-primary-hover: #b65330;
+  --accent-soft: #fde4d7;
+  --accent-text: #ffffff;
+  --accent-secondary: #e28d6a;
+  --orb-core: #ea8c66;
+  --orb-mid: #fbc4a8;
+  --orb-glow: rgba(209, 101, 62, 0.25);
+  --status-ok: #1f7a4d;
+  --status-warn: #b4690e;
+  --status-danger: #c0392b;
+}
+
+[data-theme="rose"] {
+  --bg-canvas: #fdf5f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f7e8ec;
+  --bg-subtle: #efd8df;
+  --text-primary: #311d24;
+  --text-secondary: #6a4c56;
+  --text-muted: #8c6c77;
+  --border-hairline: #ebd2da;
+  --accent-primary: #b84f6c;
+  --accent-primary-hover: #9e3f59;
+  --accent-soft: #fae0e8;
+  --accent-text: #ffffff;
+  --accent-secondary: #d47992;
+  --orb-core: #d97592;
+  --orb-mid: #f3b8c9;
+  --orb-glow: rgba(184, 79, 108, 0.24);
+  --status-ok: #1f7a4d;
+  --status-warn: #b4690e;
+  --status-danger: #c0392b;
+}
+
+[data-theme="amoled"] {
+  --bg-canvas: #000000;
+  --bg-surface: #0e0e11;
+  --bg-elevated: #16161b;
+  --bg-subtle: #202028;
+  --text-primary: #f6f6f9;
+  --text-secondary: #b0b0be;
+  --text-muted: #828294;
+  --border-hairline: #262630;
+  --accent-primary: #9d7bfa;
+  --accent-primary-hover: #8964f5;
+  --accent-soft: #211b36;
+  --accent-text: #0b0914;
+  --accent-secondary: #f5a524;
+  --orb-core: #9d7bfa;
+  --orb-mid: #f5a524;
+  --orb-glow: rgba(157, 123, 250, 0.32);
+  --status-ok: #22c55e;
+  --status-warn: #f59e0b;
+  --status-danger: #ef4444;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [data-theme="amoled"] {
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-halo {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.8;
+  }
+}
+
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe var(--orb-speed, 4200ms) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orb-halo {
+  animation: orb-halo var(--orb-speed, 4200ms) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orb-spin {
+  animation: orb-spin 12s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-breathe,
+  .animate-orb-halo,
+  .animate-orb-spin {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 999px;
+}
+
+/* Markdown prose formatting */
+.prose p {
+  margin: 0.45rem 0;
+}
+.prose p:first-child {
+  margin-top: 0;
+}
+.prose p:last-child {
+  margin-bottom: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+.prose ul,
+.prose ol {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+.prose ul {
+  list-style-type: disc;
+}
+.prose ol {
+  list-style-type: decimal;
+}
+.prose li {
+  margin: 0.2rem 0;
+}
+.prose pre {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+.prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  background-color: var(--bg-elevated);
+}
+.prose pre code {
+  padding: 0;
+  background: transparent;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.82rem;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.prose th {
+  background-color: var(--bg-elevated);
+  font-weight: 600;
+}
+

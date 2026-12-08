@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and NEXUS MOTHER personalization settings",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "companionName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "preferredNickname": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "maternalStyle": { "type": "string", "maxLength": 60 },
+        "customPersonaPrompt": { "type": "string", "maxLength": 600 },
+        "primaryLanguage": { "type": "string", "enum": ["english", "telugu", "hindi", "tenglish"] },
+        "teluguMixLevel": { "type": "number" },
+        "affectionIntensity": { "type": "number" },
+        "strictnessLevel": { "type": "number" },
+        "humorLevel": { "type": "number" },
+        "voiceProfile": { "type": "string", "maxLength": 60 },
+        "speakingSpeed": { "type": "number" },
+        "activeMode": { "type": "string", "maxLength": 40 },
+        "theme": { "type": "string", "enum": ["cream", "lavender", "peach", "rose", "amoled"] },
+        "reminderFrequency": { "type": "string", "enum": ["gentle", "balanced", "frequent", "off"] },
+        "proactiveFrequency": { "type": "string", "enum": ["low", "medium", "high", "off"] },
+        "morningGreetingTime": { "type": "string", "maxLength": 16 },
+        "bedtimeReminder": { "type": "string", "maxLength": 16 },
+        "quietHoursStart": { "type": "string", "maxLength": 16 },
+        "quietHoursEnd": { "type": "string", "maxLength": 16 },
+        "emotionalMemoryEnabled": { "type": "boolean" },
+        "scoldingEnabled": { "type": "boolean" },
+        "topicsToAvoid": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companionName", "preferredNickname", "primaryLanguage", "activeMode", "theme", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Conversation thread metadata",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mode": { "type": "string", "maxLength": 40 },
+        "pinned": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "lastPreview": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "pinned", "archived", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual conversation turn with optional emotion cue and citations",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "mode": { "type": "string", "maxLength": 40 },
+        "emotionSignal": { "type": "string", "maxLength": 60 },
+        "emotionNote": { "type": "string", "maxLength": 240 },
+        "citations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "conversationId", "role", "text", "mode", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Emotional memory or MEMORA second-brain knowledge item",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "memoryType": { "type": "string", "enum": ["emotional", "episodic", "semantic", "preference", "project", "procedural", "working"] },
+        "sourceType": { "type": "string", "enum": ["conversation", "note", "screenshot", "document", "receipt", "link", "code", "study"] },
+        "entityKind": { "type": "string", "enum": ["person", "project", "document", "note", "event", "idea", "task", "topic", "preference"] },
+        "tags": { "type": "array" },
+        "relatedIds": { "type": "array" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "importance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "content", "memoryType", "sourceType", "entityKind", "tags", "relatedIds", "importance", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Emotional reflection journal entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "moodCue": { "type": "string", "maxLength": 60 },
+        "energyLevel": { "type": "number" },
+        "gratitude": { "type": "string", "maxLength": 400 },
+        "ammaReflection": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "content", "moodCue", "energyLevel", "createdAt", "updatedAt"]
+    },
+    "CareLog": {
+      "title": "CareLog",
+      "description": "User-reported daily self-care log (water, meals, rest, study)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 8, "maxLength": 16, "pattern": "^[0-9\\-]+$" },
+        "waterGlasses": { "type": "number" },
+        "breakfastDone": { "type": "boolean" },
+        "lunchDone": { "type": "boolean" },
+        "dinnerDone": { "type": "boolean" },
+        "sleepHours": { "type": "number" },
+        "focusMinutes": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "waterGlasses", "breakfastDone", "lunchDone", "dinnerDone", "sleepHours", "focusMinutes", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Productivity task item for Kanban and daily goals",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "project": { "type": "string", "maxLength": 80 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "estimateMins": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "status", "priority", "project", "createdAt", "updatedAt"]
+    },
+    "CustomAgent": {
+      "title": "CustomAgent",
+      "description": "User-created or customized AI agent definition in Agent Studio",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "systemPrompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "riskLevel": { "type": "string", "enum": ["low", "medium", "high"] },
+        "tools": { "type": "array" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "systemPrompt", "riskLevel", "tools", "enabled", "createdAt", "updatedAt"]
+    },
+    "WorkflowItem": {
+      "title": "WorkflowItem",
+      "description": "User-approved automation workflow with trigger and steps",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "triggerType": { "type": "string", "maxLength": 60 },
+        "triggerDetail": { "type": "string", "maxLength": 200 },
+        "approvalRequired": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "lastRunStatus": { "type": "string", "enum": ["idle", "awaiting_approval", "completed", "failed", "canceled"] },
+        "steps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "triggerType", "approvalRequired", "enabled", "lastRunStatus", "steps", "createdAt", "updatedAt"]
+    },
+    "StudyDeck": {
+      "title": "StudyDeck",
+      "description": "AI Learning Studio study deck with flashcards and mastery",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "masteryPct": { "type": "number" },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "title", "masteryPct", "cards", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and execution audit log entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actionType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "riskLevel": { "type": "string", "enum": ["low", "medium", "high", "restricted"] },
+        "status": { "type": "string", "enum": ["approved", "completed", "blocked", "canceled", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "actionType", "agentName", "summary", "riskLevel", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and maternal personalization settings"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User conversation threads"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user conversation"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Emotional memories and MEMORA second-brain records"
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Private emotional journal entries"
+    },
+    "/users/{userId}/careLogs/{careLogId}": {
+      "schema": { "$ref": "#/entities/CareLog" },
+      "description": "Daily self-care logs reported by the user"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Productivity tasks and study goals"
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/CustomAgent" },
+      "description": "Custom AI agent configurations"
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/WorkflowItem" },
+      "description": "User-controlled automation workflows"
+    },
+    "/users/{userId}/studyDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/StudyDeck" },
+      "description": "AI Learning Studio flashcard and quiz decks"
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable execution and permission audit trail"
+    }
+  }
+}

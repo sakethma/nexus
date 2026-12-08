@@ -1,0 +1,11 @@
+{
+  "name": "NEXUS MOTHER",
+  "description": "Maternal Companion, Emotional Intelligence Engine, and Autonomous Multi-Agent Personal AI System",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
