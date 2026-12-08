@@ -307,4 +307,23 @@ public class DeviceControlPlugin extends Plugin {
         ret.put("ok", true);
         call.resolve(ret);
     }
+
+    @PluginMethod
+    public void launchIntent(PluginCall call) {
+        String action = call.getString("action", Intent.ACTION_VIEW);
+        String uriStr = call.getString("uri", "");
+        String pkg = call.getString("packageName", "");
+        Intent intent = new Intent(action);
+        if (!uriStr.isEmpty()) {
+            intent.setData(Uri.parse(uriStr));
+        }
+        if (!pkg.isEmpty()) {
+            intent.setPackage(pkg);
+        }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(intent);
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
 }
