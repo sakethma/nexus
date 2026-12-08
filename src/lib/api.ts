@@ -1,4 +1,5 @@
-import { GoogleGenAI } from '@google/genai';
+import { Capacitor } from '@capacitor/core';
+import { GoogleGenAI, Type } from '@google/genai';
 import type {
   AgentExecutionStep,
   CareLog,
@@ -91,15 +92,55 @@ export async function streamCompanionChatApi(params: {
       parts: [{ text: m.text }],
     }));
 
+    const deviceControlTools = [
+      {
+        functionDeclarations: [
+          { name: 'makeCall', description: 'Dial a phone number', parameters: { type: Type.OBJECT, properties: { phone: { type: Type.STRING } }, required: ['phone'] } },
+          { name: 'setAlarm', description: 'Set a system alarm', parameters: { type: Type.OBJECT, properties: { hour: { type: Type.INTEGER }, minute: { type: Type.INTEGER }, message: { type: Type.STRING } }, required: ['hour', 'minute'] } },
+          { name: 'setTimer', description: 'Set a countdown timer in seconds', parameters: { type: Type.OBJECT, properties: { seconds: { type: Type.INTEGER }, message: { type: Type.STRING } }, required: ['seconds'] } },
+          { name: 'sendSms', description: 'Open SMS compose', parameters: { type: Type.OBJECT, properties: { phone: { type: Type.STRING }, message: { type: Type.STRING } }, required: ['phone', 'message'] } },
+          { name: 'sendEmail', description: 'Open email compose', parameters: { type: Type.OBJECT, properties: { to: { type: Type.STRING }, subject: { type: Type.STRING }, body: { type: Type.STRING } }, required: ['to'] } },
+          { name: 'openMaps', description: 'Search a location in Maps', parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING } }, required: ['query'] } },
+          { name: 'openCalendarEvent', description: 'Create a calendar event', parameters: { type: Type.OBJECT, properties: { title: { type: Type.STRING } }, required: ['title'] } },
+          { name: 'openApp', description: 'Launch an installed Android app by package name', parameters: { type: Type.OBJECT, properties: { packageName: { type: Type.STRING } }, required: ['packageName'] } },
+          { name: 'openSystemPage', description: 'Open Android settings page (wifi, bluetooth, display, sound, battery, storage, apps, location, security, accessibility, date, language, nfc, about)', parameters: { type: Type.OBJECT, properties: { page: { type: Type.STRING } }, required: ['page'] } },
+          { name: 'searchWeb', description: 'Search the web', parameters: { type: Type.OBJECT, properties: { query: { type: Type.STRING } }, required: ['query'] } },
+          { name: 'openUrl', description: 'Open a URL in browser', parameters: { type: Type.OBJECT, properties: { url: { type: Type.STRING } }, required: ['url'] } },
+          { name: 'openCamera', description: 'Open the camera', parameters: { type: Type.OBJECT, properties: {} } },
+          { name: 'mediaControl', description: 'Control media playback (play, pause, next, previous, stop)', parameters: { type: Type.OBJECT, properties: { action: { type: Type.STRING } }, required: ['action'] } },
+          { name: 'vibrate', description: 'Vibrate the phone', parameters: { type: Type.OBJECT, properties: { durationMs: { type: Type.INTEGER } } } },
+          { name: 'getBatteryStatus', description: 'Get current battery percentage', parameters: { type: Type.OBJECT, properties: {} } },
+          { name: 'getDeviceInfo', description: 'Get device model and Android version', parameters: { type: Type.OBJECT, properties: {} } },
+        ],
+      },
+    ];
+
     const response = await ai.models.generateContentStream({
       model: 'gemini-2.5-flash',
       contents,
-      config: { systemInstruction },
+      config: { systemInstruction, tools: deviceControlTools },
     });
 
     let fullText = '';
+    const plugin = (Capacitor.Plugins as Record<string, Record<string, (args: unknown) => Promise<unknown>>>)?.DeviceControl;
     for await (const chunk of response) {
       if (params.signal?.aborted) break;
+      if (chunk.functionCalls && chunk.functionCalls.length > 0 && plugin) {
+        for (const fc of chunk.functionCalls) {
+          if (fc.name && typeof plugin[fc.name] === 'function') {
+            try {
+              const res = await plugin[fc.name](fc.args || {});
+              const note = `\n[Executed ${fc.name}${res ? `: ${JSON.stringify(res)}` : ''}]`;
+              fullText += note;
+              params.onChunk(note);
+            } catch (e) {
+              const errNote = `\n[Could not execute ${fc.name}: ${e instanceof Error ? e.message : String(e)}]`;
+              fullText += errNote;
+              params.onChunk(errNote);
+            }
+          }
+        }
+      }
       const text = chunk.text || '';
       if (text) {
         fullText += text;
