@@ -1,3 +1,4 @@
+import { GoogleGenAI } from '@google/genai';
 import type {
   AgentExecutionStep,
   CareLog,
@@ -9,11 +10,24 @@ import type {
   WorkflowStepNode,
 } from '../types/nexus.ts';
 
-function apiUrl(path: string): string {
-  const base =
+function getApiBase(): string {
+  return (
     (typeof localStorage !== 'undefined' && localStorage.getItem('nexus_api_base_url')) ||
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL ||
-    '';
+    ''
+  );
+}
+
+function getGeminiApiKey(): string {
+  return (
+    (typeof localStorage !== 'undefined' && localStorage.getItem('nexus_gemini_api_key')) ||
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GEMINI_API_KEY ||
+    ''
+  );
+}
+
+function apiUrl(path: string): string {
+  const base = getApiBase();
   return base ? `${base.replace(/\/+$/, '')}${path}` : path;
 }
 
@@ -35,6 +49,15 @@ export async function analyzeEmotionApi(
   message: string,
   signal?: AbortSignal
 ): Promise<EmotionAnalysisResult> {
+  if (!getApiBase()) {
+    return {
+      primaryEmotion: 'calm',
+      intensity: 0.5,
+      sentiment: 'neutral',
+      needsSupport: false,
+      suggestedTone: 'warm',
+    } as EmotionAnalysisResult;
+  }
   return postJson<EmotionAnalysisResult>('/api/emotion/analyze', { message }, signal);
 }
 
@@ -51,6 +74,41 @@ export async function streamCompanionChatApi(params: {
   signal?: AbortSignal;
   onChunk: (text: string) => void;
 }): Promise<{ fullText: string; citations: CitationItem[] }> {
+  if (!getApiBase()) {
+    const apiKey = getGeminiApiKey();
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not configured.');
+    }
+    const ai = new GoogleGenAI({ apiKey });
+    const personaName = params.settings?.personaName || 'Amma';
+    const userNickname = params.settings?.userNickname || 'Bangaram';
+    const systemInstruction =
+      params.customSystemInstruction ||
+      `You are ${personaName}, a warm, caring, intelligent maternal AI companion. Address the user affectionately as ${userNickname} when natural. Be helpful, concise, and emotionally supportive.`;
+
+    const contents = params.messages.map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.text }],
+    }));
+
+    const response = await ai.models.generateContentStream({
+      model: 'gemini-2.5-flash',
+      contents,
+      config: { systemInstruction },
+    });
+
+    let fullText = '';
+    for await (const chunk of response) {
+      if (params.signal?.aborted) break;
+      const text = chunk.text || '';
+      if (text) {
+        fullText += text;
+        params.onChunk(text);
+      }
+    }
+    return { fullText, citations: [] };
+  }
+
   const res = await fetch(apiUrl('/api/chat/stream'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
