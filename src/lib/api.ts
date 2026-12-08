@@ -262,8 +262,6 @@ export async function transcribeAudioApi(
   }
   return postJson('/api/voice/transcribe', { audioBase64, mimeType }, signal);
 }
-  return postJson('/api/voice/transcribe', { audioBase64, mimeType }, signal);
-}
 
 export async function parseVoiceCommandApi(params: {
   text: string;
